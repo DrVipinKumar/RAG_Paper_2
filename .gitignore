@@ -1,0 +1,7 @@
+data/*
+models/*
+results_quick/
+results_full/
+__pycache__/
+.venv/
+*.log

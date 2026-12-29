@@ -1,0 +1,28 @@
+# Smoke test: checks the installation. Not for reporting.
+paths: {data: data, models: models, results: results_quick}
+device: CPU            # OpenVINO device: CPU, or GPU for Intel Arc / Iris graphics
+threads: 2
+sample_seed: 13
+questions: {squad: 40, covidqa: 40, cuad: 40}
+max_docs: 8
+cuad_contracts: 4
+target_tokens: 256     # T, upper limit on chunk length in the main comparison
+size_sweep: [128]
+overlap_sweep: []
+semantic_percentile: 80
+semantic_sweep: []
+placebo_seeds: [0, 1]
+placebo_strategies: [sentence, recursive, paragraph, semantic]
+budgets: [256, 512, 1024, 2048]
+primary_budget: 512
+reader_budgets_core: [256, 1024]
+rrf_k: 60
+bm25: {k1: 1.2, b: 0.75}
+equivalence_margin: 0.02   # +/- 2 F1 points, fixed before any result was seen
+bootstrap: 500
+generator:
+  enabled: true
+  model: Qwen3-0.6B-Q4_K_M.gguf
+  questions: 5
+  budget: 512
+  conditions: [fixed, sentence, recursive, paragraph, semantic, placebo-paragraph-s0, placebo-semantic-s0, oracle]

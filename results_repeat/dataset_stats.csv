@@ -1,0 +1,4 @@
+dataset,documents,tokens,median_doc_tokens,questions,median_answer_tokens,mean_answer_tokens,scope,answers_scored
+squad,48,329916,6592.0,500,3.0,4.46,corpus,True
+covidqa,147,903863,5601.0,500,10.5,17.34,corpus,True
+cuad,30,340387,6452.5,411,47.0,59.03649635036496,document,False
